@@ -43,7 +43,9 @@ app.get('/filteredimage/', async (req, res) => {
                 console.error('Error sending file:', err);
                 return res.status(422).send('An error occurred.');
             }
+            console.log("File sent correctly!");
             deleteLocalFiles([filteredpath]);
+            console.log("Deleting local file...", filteredpath);
         });
         console.log("Input: ", image_url);
         console.log("Output: ", filteredpath);

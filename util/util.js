@@ -22,11 +22,14 @@ import Jimp from "jimp";
       console.log("Received photo!");
       const outpath =
         "/tmp/filtered." + Math.floor(Math.random() * 2000) + ".jpg";
+      console.log("Outpath: ", outpath);
       await photo
         .resize(256, 256) // resize
         .quality(60) // set JPEG quality
         .greyscale() // set greyscale
         .writeAsync(outpath);
+      console.log("File written to ", outpath);
+      resolve(outpath);
     } catch (error) {
       reject(error);
     }
