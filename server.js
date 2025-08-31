@@ -26,14 +26,18 @@ app.use(bodyParser.json());
 /**************************************************************************** */
 
 app.get('/filteredimage/', async (req, res) => {
+    console.log("App called!");
+
     let { image_url } = req.query;
 
     if (!image_url) {
         return res.status(400).send('Image URL is required.');
     }
+    console.log("Image URL received: ", image_url);
 
     try {
         const filteredpath = await filterImageFromURL(image_url);
+        console.log("filteredPath found: ", filteredpath);
         res.sendFile(filteredpath, {}, (err) => {
             if (err) {
                 console.error('Error sending file:', err);
@@ -41,6 +45,8 @@ app.get('/filteredimage/', async (req, res) => {
             }
             deleteLocalFiles([filteredpath]);
         });
+        console.log("Input: ", image_url);
+        console.log("Output: ", filteredpath);
     } catch (error) {
         console.error('Error processing image:', error);
         return res.status(422).send('An error occurred while processing the image.');

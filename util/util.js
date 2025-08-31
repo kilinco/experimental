@@ -13,10 +13,13 @@ import Jimp from "jimp";
  export async function filterImageFromURL(inputURL) {
   return new Promise(async (resolve, reject) => {
     try {
+      console.log("filterImageFromURL called with: ", inputURL);
       const photoBuffer = await axios.get(inputURL, {
         responseType: "arraybuffer",
       });
+      console.log("Retrieved photo array buffer!");
       const photo = await Jimp.read(Buffer.from(photoBuffer.data));
+      console.log("Received photo!");
       const outpath =
         "/tmp/filtered." + Math.floor(Math.random() * 2000) + ".jpg";
       await photo
